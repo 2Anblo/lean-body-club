@@ -77,7 +77,9 @@ Check-in, edit goal, edit profile and reminders open as dialogs (full-screen she
 | `.github/workflows/ci.yml` | Every push to `main` and every pull request | Type-checked build of the client; API tests for the server |
 | `.github/workflows/deploy.yml` | Every push to `main` (or **Run workflow** by hand) | Builds the client and publishes it to GitHub Pages |
 
-**Live site:** https://2anblo.github.io/lean-body-club/
+**Live site:** https://2anblo.github.io/lean-body-club/ (talks to the live API below)
+
+**Live API:** https://lean-body-club-api.onrender.com/api (Render free tier, MongoDB Atlas free cluster). The first request after ~15 idle minutes can take ~50 s while the service wakes up.
 
 One-time setup: repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
@@ -88,7 +90,7 @@ The site is served from `/lean-body-club/`, so:
 
 ### Pointing the live site at the real backend
 
-Until then, the live site runs on the in-browser demo data. Deploy the backend first (`render.yaml` is a ready Render Blueprint, see [server/README.md](server/README.md#deploy-render)), then:
+This is already done (repo variables point at `https://lean-body-club-api.onrender.com/api`). To set it up again, or on another host, deploy the backend first (`render.yaml` is a ready Render Blueprint, see [server/README.md](server/README.md#deploy-render)), then:
 
 1. Repo **Settings → Secrets and variables → Actions → Variables**, add:
    - `VITE_API_MODE` = `http`

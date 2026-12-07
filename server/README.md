@@ -67,6 +67,13 @@ test/api.test.js    one test file covering every route
 
 ## Deploy (Render)
 
+**Current deployment:** https://lean-body-club-api.onrender.com/api (health: `/api/health`), backed by the free Atlas cluster `lean-body-club` in the Atlas project "Lean Body Club". The connection string lives only in Render's environment and each developer's `server/.env`; ask a teammate with Atlas access for an invite instead of sharing the password.
+
+- **Redeploying:** the Render service was created from the public repo URL, so pushes do **not** auto-deploy. After changing `server/`, open the service in Render → **Manual Deploy → Deploy latest commit**. (If the repo owner installs the Render GitHub App on this repo, auto-deploy can be turned on.)
+- **Resetting the live data:** `npm run seed -- --reset` with the live `MONGODB_URI` in `server/.env`. This deletes every account, check-in and comment.
+
+To set it up from scratch:
+
 `render.yaml` at the repo root describes a free Render web service for this folder.
 
 1. Create a free MongoDB Atlas cluster; allow access from anywhere (`0.0.0.0/0`) and copy the connection string.
