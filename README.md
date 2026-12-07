@@ -7,8 +7,8 @@ A community web app that helps college students build consistent fitness habits 
 ## Repository layout
 
 ```
-client/   React + TypeScript + Vite frontend (done; runs on mock data today)
-server/   JavaScript backend + database (to do — see server/README.md)
+client/   React + TypeScript + Vite frontend (mock data or the real API)
+server/   Node + Express + MongoDB REST API (see server/README.md)
 docs/     api.md: the REST contract the frontend expects
 ```
 
@@ -22,13 +22,25 @@ npm run dev
 
 Open http://localhost:5173. Click **Use the demo account** on the sign-in page, or create an account with any `@illinois.edu` email.
 
-Until the backend exists, the client uses a **mock API** that stores everything in the browser's localStorage, with seed groups, people, check-ins and comments. Account → **Reset demo data** puts it back to the start.
+By default the client uses a **mock API** that stores everything in the browser's localStorage, with seed groups, people, check-ins and comments. Account → **Reset demo data** puts it back to the start.
 
-## Switch to the real backend
+## Run with the real backend
 
-1. Start the server on port 4000 with the routes in [docs/api.md](docs/api.md).
-2. Create `client/.env` with `VITE_API_MODE=http` (see `client/.env.example`).
-3. Restart `npm run dev`. Vite forwards `/api/*` to `http://localhost:4000`.
+```bash
+cd server
+npm install
+npm run dev          # http://localhost:4000/api, in-memory MongoDB + demo data when MONGODB_URI is unset
+```
+
+Then, in another terminal:
+
+```bash
+cd client
+echo "VITE_API_MODE=http" > .env
+npm run dev
+```
+
+Vite forwards `/api/*` to `http://localhost:4000`. The server seeds the same demo account (`zhanboc2@illinois.edu` / `password123`). See [server/README.md](server/README.md) for MongoDB, environment variables, tests and deployment.
 
 Every screen goes through `client/src/api/` — `mock.ts` and `http.ts` implement the same `Api` interface (`api/types.ts`), so no page code changes when you switch.
 
@@ -62,7 +74,7 @@ Check-in, edit goal, edit profile and reminders open as dialogs (full-screen she
 
 | Workflow | When | What |
 |---|---|---|
-| `.github/workflows/ci.yml` | Every push to `main` and every pull request | `npm ci` + type-checked build of the client |
+| `.github/workflows/ci.yml` | Every push to `main` and every pull request | Type-checked build of the client; API tests for the server |
 | `.github/workflows/deploy.yml` | Every push to `main` (or **Run workflow** by hand) | Builds the client and publishes it to GitHub Pages |
 
 **Live site:** https://2anblo.github.io/lean-body-club/
@@ -76,12 +88,12 @@ The site is served from `/lean-body-club/`, so:
 
 ### Pointing the live site at the real backend
 
-Until then, the live site runs on the in-browser demo data. Once the backend is deployed (e.g. on Render):
+Until then, the live site runs on the in-browser demo data. Deploy the backend first (`render.yaml` is a ready Render Blueprint, see [server/README.md](server/README.md#deploy-render)), then:
 
 1. Repo **Settings → Secrets and variables → Actions → Variables**, add:
    - `VITE_API_MODE` = `http`
    - `VITE_API_URL` = `https://<your-backend>/api`
-2. On the backend, allow CORS from `https://2anblo.github.io`.
+2. On the backend, allow CORS from `https://2anblo.github.io` (the default `CORS_ORIGINS`).
 3. Re-run the **Deploy** workflow (or push to `main`).
 
 ### Other hosts

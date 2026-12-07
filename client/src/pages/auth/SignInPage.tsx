@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { API_MODE, errorMessage } from '../../api';
-import { DEMO_ACCOUNT } from '../../api/mockDb';
+import { errorMessage } from '../../api';
+import { DEMO_ACCOUNT, SHOW_DEMO } from '../../lib/demo';
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { TextField } from '../../components/TextField';
@@ -81,7 +81,7 @@ export default function SignInPage() {
           Create an account
         </Link>
       </p>
-      {API_MODE === 'mock' && (
+      {SHOW_DEMO && (
         <button
           type="button"
           className="text-link auth__demo"

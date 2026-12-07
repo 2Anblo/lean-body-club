@@ -2,6 +2,7 @@
 // MOCK ONLY: passwords are stored in plain text here. The real server must hash them.
 import type { Activity, ReminderSettings, User } from '../types';
 import { startOfWeek } from '../lib/dates';
+import { DEMO_ACCOUNT } from '../lib/demo';
 
 export interface UserRow extends User {
   password: string;
@@ -71,7 +72,7 @@ export interface DB {
 
 const KEY = 'lbc-mock-db-v1';
 
-export const DEMO_ACCOUNT = { email: 'zhanboc2@illinois.edu', password: 'password123' };
+export { DEMO_ACCOUNT } from '../lib/demo';
 
 export function defaultReminders(): ReminderSettings {
   return {

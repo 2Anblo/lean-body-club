@@ -1,0 +1,19 @@
+# Render Blueprint for the API: Render → New → Blueprint → this repo.
+services:
+  - type: web
+    name: lean-body-club-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false # set in the Render dashboard
+      - key: CORS_ORIGINS
+        value: https://2anblo.github.io
+      - key: SEED_ON_START
+        value: "true"

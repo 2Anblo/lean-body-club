@@ -5,6 +5,8 @@ interface ImportMetaEnv {
   readonly VITE_API_MODE?: 'mock' | 'http';
   /** Base URL of the REST API in http mode. Defaults to "/api". */
   readonly VITE_API_URL?: string;
+  /** "false" hides the "Use the demo account" shortcut on the sign-in page. */
+  readonly VITE_SHOW_DEMO?: string;
 }
 
 interface ImportMeta {
